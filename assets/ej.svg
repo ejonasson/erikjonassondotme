@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 51">
+  <style>@media (prefers-color-scheme: light) { g { fill: #006349 } }</style>
   <g fill="#49f8f4" transform="translate(12 2) skewX(-14)">
     <path d="M0 0H40L35 10H0ZM0 18H33L28 28H12V36H33L28 46H0Z"/>
     <path d="M47 0H75V36L65 46H34L39 36H60L63 33V10H42Z"/>

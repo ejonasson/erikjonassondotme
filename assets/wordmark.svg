@@ -1,17 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 204" fill-rule="evenodd">
   <title>Erik Jonasson</title>
+  <style>
+    @media (prefers-color-scheme: light) {
+      .first { fill: #122f3c }
+      .last { fill: #007354 }
+    }
+  </style>
   <defs>
     <path id="o" d="M0 15 15 0H65L80 15V81L65 96H15L0 81ZM24 23V73L27 76H53L56 73V23L53 20H27Z"/>
     <path id="n" d="M0 0H24L57 54V0H80V96H56L23 42V96H0Z"/>
     <path id="s" d="M0 14 14 0H62L76 14V30H52V23L49 20H27L24 23V34L27 37H62L76 51V82L62 96H14L0 82V66H24V73L27 76H49L52 73V61L49 58H14L0 44Z"/>
   </defs>
-  <g fill="#f7f8ff">
+  <g class="first" fill="#f7f8ff">
     <path d="M0 0H70V20H24V38H63V57H24V76H70V96H0Z"/>
     <path d="M79 0H144L159 15V49L147 61 164 96H137L122 64H103V96H79ZM103 20V44H132L135 41V23L132 20Z"/>
     <path d="M172 0H197V96H172Z"/>
     <path d="M209 0H233V37H244L265 0H292L264 47 294 96H265L244 58H233V96H209Z"/>
   </g>
-  <g fill="#49f8f4" transform="translate(0 108)">
+  <g class="last" fill="#49f8f4" transform="translate(0 108)">
     <path d="M44 0H68V81L53 96H15L0 81V55H24V73L27 76H41L44 73Z"/>
     <use href="#o" x="76"/>
     <use href="#n" x="164"/>

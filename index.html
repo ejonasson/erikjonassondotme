@@ -4,6 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06071a">
+  <script>
+    // Honor a saved choice before the first paint. Otherwise follow the system.
+    const systemTheme = matchMedia('(prefers-color-scheme: light)')
+    let savedTheme
+    try { savedTheme = localStorage.getItem('portfolio-theme') } catch {}
+    function applyTheme() {
+      const theme = savedTheme || (systemTheme.matches ? 'light' : 'dark')
+      document.documentElement.dataset.theme = theme
+      document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#fffbed' : '#06071a'
+    }
+    applyTheme()
+  </script>
   <title>Erik Jonasson — Engineer / Homelabber / Solutions Architect</title>
   <meta name="description" content="Erik Jonasson, engineer, homelabber, and solutions architect. Find me on GitHub, download my résumé, or get in touch.">
   <link rel="icon" href="assets/ej.svg" type="image/svg+xml">
@@ -21,15 +33,30 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="#home" class="brand" aria-label="Erik Jonasson home"><img src="assets/ej.svg" width="63" height="37" alt=""></a>
+      <div class="themes" role="radiogroup" aria-label="Color theme" hidden>
+        <label title="Light mode">
+          <input type="radio" name="theme" value="light" aria-label="Light mode">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+        </label>
+        <label title="Dark mode">
+          <input type="radio" name="theme" value="dark" aria-label="Dark mode">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          </svg>
+        </label>
+      </div>
       <a class="resume" href="assets/erik-jonasson-resume.pdf" download>Résumé <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
     </div>
   </header>
   <main>
     <section class="hero" id="home" aria-label="Introduction">
       <div class="scene">
-        <img class="city" src="assets/skyline.webp" alt="" fetchpriority="high">
+        <div class="landscape"></div>
         <div class="shade"></div>
-        <img class="portrait" src="assets/erik.webp" alt="Pixel art portrait of Erik in glasses and a high-collared jacket against a neon skyline" fetchpriority="high">
+        <div class="portrait" role="img" aria-label="Pixel art portrait of Erik in glasses and a high-collared jacket"></div>
       </div>
       <div class="wrap hero-inner">
         <div class="intro">

@@ -1,3 +1,22 @@
+const themes = document.querySelector('.themes')
+function syncThemeControl() {
+  for (const input of themes.querySelectorAll('input')) {
+    input.checked = input.value === document.documentElement.dataset.theme
+  }
+}
+syncThemeControl()
+themes.hidden = false
+themes.addEventListener('change', event => {
+  savedTheme = event.target.value
+  applyTheme()
+  try { localStorage.setItem('portfolio-theme', savedTheme) } catch {}
+})
+systemTheme.addEventListener('change', () => {
+  if (savedTheme) return
+  applyTheme()
+  syncThemeControl()
+})
+
 const header = document.querySelector('.site-header')
 const hero = document.querySelector('#home')
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
