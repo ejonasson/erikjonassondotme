@@ -76,17 +76,3 @@ motion.addEventListener('change', requestPaint)
 paint()
 
 document.querySelector('#year').textContent = new Date().getFullYear()
-const copy = document.querySelector('.copy')
-const feedback = document.querySelector('.feedback')
-copy.hidden = !navigator.clipboard
-let resetFeedback
-copy.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(document.querySelector('a[href^="mailto:"]').textContent.trim())
-    feedback.textContent = 'Email address copied.'
-  } catch {
-    feedback.textContent = 'Select the email address above to copy it.'
-  }
-  clearTimeout(resetFeedback)
-  resetFeedback = setTimeout(() => { feedback.textContent = '' }, 3000)
-})
