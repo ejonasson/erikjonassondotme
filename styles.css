@@ -28,7 +28,7 @@
   --hover: #b2ffff;
   --edge: #a2abca;
   --button: #090b20;
-  --landscape: url(assets/skyline.webp);
+  --landscape: url(assets/rescue-vtol.webp), url(assets/skyline.webp);
   --portrait: url(assets/erik.webp);
   --contact-art: url(assets/contact-night.webp);
   --mono: "JetBrains Mono", monospace;
@@ -130,7 +130,9 @@ footer a:hover, .copy:hover { color: var(--accent) }
   inset: -1%;
   width: 102%;
   height: 102%;
-  background: var(--landscape) 86% center / cover;
+  background-image: var(--landscape);
+  background-position: 86% center;
+  background-size: cover;
   transform: translate3d(var(--drift, 0px), var(--horizon, 0px), 0);
 }
 .shade {
