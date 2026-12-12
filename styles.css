@@ -77,13 +77,11 @@ a, button { -webkit-tap-highlight-color: transparent; transition: color .2s, bac
 }
 [data-theme="light"] .site-header { background: linear-gradient(#fffbed70, transparent) }
 .site-header.scrolled { background-color: var(--bg); box-shadow: 0 1px var(--rule) }
-.header-inner { display: flex; justify-content: space-between; align-items: center; height: var(--header); font: 500 14px var(--ui-font) }
+.header-inner { display: flex; justify-content: space-between; align-items: center; height: var(--header) }
 .brand svg { display: block; width: 60px; height: auto; fill: var(--accent) }
-.resume, .btn, .text-link, .contact-links { display: flex; align-items: center }
+.btn, .text-link, .contact-links { display: flex; align-items: center }
 footer a:hover, .copy:hover { color: var(--accent) }
 .themes:not([hidden]) {
-  margin-left: auto;
-  margin-right: 16px;
   display: flex;
   background: var(--panel);
   border: 1px solid var(--accent);
@@ -104,14 +102,6 @@ footer a:hover, .copy:hover { color: var(--accent) }
 .themes input:focus-visible { outline-offset: 1px }
 .themes .icon { position: absolute; pointer-events: none; color: var(--accent); width: 19px; height: 19px }
 .themes input:checked + .icon { color: var(--bg) }
-.resume {
-  gap: 12px;
-  padding: 10px 18px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  background: var(--panel);
-}
-.resume:hover { background: var(--accent); color: var(--bg) }
 
 /* The three depth planes move independently of the page content. */
 .hero {
@@ -274,7 +264,6 @@ footer a { margin-left: auto }
   .actions { gap: 14px }
   .btn { padding: 0 18px; gap: 12px }
   .portrait { height: min(86%,68vw); left: 79% }
-  .header-inner { font-size: 13px }
 }
 @media (min-width: 741px) and (min-aspect-ratio: 9/10) and (max-aspect-ratio: 11/10) {
   .portrait { height: 79vw; left: 82% }
@@ -282,8 +271,6 @@ footer a { margin-left: auto }
 @media (max-width: 800px) {
   :root { --header: 72px }
   .brand svg { width: 48px }
-  .resume { padding: 8px 13px; gap: 9px }
-  .themes { margin-right: 12px }
   .themes input { width: 34px; height: 28px }
   .social { margin-left: 0; flex: 0 0 100% }
 }
@@ -325,6 +312,18 @@ footer a { margin-left: auto }
   .actions { margin-top: 18px }
   .btn { font-size: 12px; padding: 0 13px; min-height: 40px }
 }
+/* Fade both finished scenes together, without a second color tween on the controls. */
+::view-transition { pointer-events: none }
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: ease-out;
+}
+:root:active-view-transition *,
+:root:active-view-transition *::before,
+:root:active-view-transition *::after { transition: none }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }

@@ -1,20 +1,31 @@
 const themes = document.querySelector('.themes')
+const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 function syncThemeControl() {
   for (const input of themes.querySelectorAll('input')) {
     input.checked = input.value === document.documentElement.dataset.theme
+  }
+}
+function switchTheme() {
+  function update() {
+    applyTheme()
+    syncThemeControl()
+  }
+  if (motion.matches && document.startViewTransition) {
+    document.startViewTransition(update)
+  } else {
+    update()
   }
 }
 syncThemeControl()
 themes.hidden = false
 themes.addEventListener('change', event => {
   savedTheme = event.target.value
-  applyTheme()
+  switchTheme()
   try { localStorage.setItem('portfolio-theme', savedTheme) } catch {}
 })
 systemTheme.addEventListener('change', () => {
   if (savedTheme) return
-  applyTheme()
-  syncThemeControl()
+  switchTheme()
 })
 
 // CSS loads the visible theme. Warm the other one without competing with the hero.
@@ -39,7 +50,6 @@ Promise.allSettled(warmup)
 
 const header = document.querySelector('.site-header')
 const hero = document.querySelector('#home')
-const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 
 let drift = 0
 let pending = false
