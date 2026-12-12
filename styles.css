@@ -10,6 +10,12 @@
   font-weight: 300 700;
   font-display: swap;
 }
+@font-face {
+  font-family: "Philosopher";
+  src: url(assets/philosopher.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   --bg: #060717;
@@ -25,10 +31,13 @@
   --landscape: url(assets/skyline.webp);
   --portrait: url(assets/erik.webp);
   --mono: "JetBrains Mono", monospace;
+  --ui-font: var(--mono);
   --header: clamp(76px, 10svh, 104px);
 }
 [data-theme="light"] {
   color-scheme: light;
+  --ui-font: "Space Grotesk", sans-serif;
+  --display-font: "Philosopher", Georgia, serif;
   --bg: #fffbed;
   --ink: #122f3c;
   --muted: #405953;
@@ -66,7 +75,7 @@ a, button { -webkit-tap-highlight-color: transparent; transition: color .2s, bac
 }
 [data-theme="light"] .site-header { background: linear-gradient(#fffbed70, transparent) }
 .site-header.scrolled { background-color: var(--bg); box-shadow: 0 1px var(--rule) }
-.header-inner { display: flex; justify-content: space-between; align-items: center; height: var(--header); font: 500 14px var(--mono) }
+.header-inner { display: flex; justify-content: space-between; align-items: center; height: var(--header); font: 500 14px var(--ui-font) }
 .brand img { display: block; width: 60px; height: auto }
 .resume, .btn, .text-link, .contact-links { display: flex; align-items: center }
 footer a:hover, .copy:hover { color: var(--accent) }
@@ -111,7 +120,7 @@ footer a:hover, .copy:hover { color: var(--accent) }
   min-height: max(620px, min(46vw, 810px));
   max-height: max(860px, 75vw);
   overflow: hidden;
-  font-family: var(--mono);
+  font-family: var(--ui-font);
 }
 .scene, .scene::after, .landscape, .shade { position: absolute; inset: 0 }
 .scene { z-index: -1; pointer-events: none }
@@ -130,7 +139,7 @@ footer a:hover, .copy:hover { color: var(--accent) }
   left: 75%;
   bottom: -4%;
   height: min(89%, 59vw);
-  aspect-ratio: 1122 / 1402;
+  aspect-ratio: 792 / 992;
   background: var(--portrait) center / contain no-repeat;
   transform: translate3d(calc(-50% - var(--drift, 0px)), var(--near, 0px), 0);
 }
@@ -146,7 +155,7 @@ footer a:hover, .copy:hover { color: var(--accent) }
 }
 .hero-inner { height: 100%; display: grid; align-items: center; position: relative }
 .intro { position: relative; width: 55%; margin-top: 2.5vh }
-.hello { display: flex; align-items: center; font-size: clamp(18px, 1.55vw, 27px); font-weight: 500 }
+.hello { display: flex; align-items: center; font-family: var(--mono); font-size: clamp(18px, 1.55vw, 27px); font-weight: 500 }
 .hello > span:first-child { color: var(--accent); font-weight: 800; margin-right: .62em }
 .cursor { margin-left: .24em; width: .58em; height: 1.06em; background: var(--accent); animation: blink 1.2s steps(1) infinite }
 @keyframes blink { 0%, 68% { opacity: 1 } 69%, 100% { opacity: 0 } }
@@ -168,9 +177,36 @@ h1::after {
   clip-path: polygon(0 14%, 100% 14%, 100% 15%, 0 15%, 0 66%, 100% 66%, 100% 67.6%, 0 67.6%);
   transform: translateX(1.2%);
 }
-[data-theme="light"] h1 img { filter: drop-shadow(0 3px 0 #fffceaa8) }
-[data-theme="light"] h1::before, [data-theme="light"] h1::after { display: none }
-[data-theme="light"] .roles { font-weight: 700; text-shadow: 0 0 6px var(--bg) }
+.day-name,
+[data-theme="light"] h1 img,
+[data-theme="light"] h1::before,
+[data-theme="light"] h1::after { display: none }
+/* Reserve the same space as the dark wordmark. */
+[data-theme="light"] h1 {
+  container-type: inline-size;
+  aspect-ratio: 676 / 204;
+}
+[data-theme="light"] .day-name {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font: 700 19.6cqw/.81 var(--display-font);
+  text-transform: uppercase;
+  text-shadow: 0 3px 0 #fffceaa8;
+}
+.day-name span { color: #007354 }
+[data-theme="light"] .roles {
+  font-weight: 650;
+  letter-spacing: .025em;
+  text-shadow: 0 0 6px var(--bg);
+}
+[data-theme="light"] h2 {
+  font-family: var(--display-font);
+  font-weight: 700;
+  letter-spacing: normal;
+}
 .roles { display: flex; align-items: center; gap: .7em; font-size: clamp(14px,1.54vw,27px); font-weight: 500; white-space: nowrap }
 .roles b { color: var(--highlight); font-weight: 700 }
 .actions { display: flex; gap: 20px; margin-top: clamp(32px,3.2vw,56px) }
@@ -194,7 +230,7 @@ h1::after {
 .outline:hover { color: var(--accent) }
 
 #contact, footer { border-top: 1px solid var(--rule) }
-.text-link, footer, .feedback { font: 500 14px/1.6 var(--mono); color: var(--accent) }
+.text-link, footer, .feedback { font: 500 14px/1.6 var(--ui-font); color: var(--accent) }
 .text-link { gap: 10px; width: fit-content }
 .text-link:hover { color: var(--hover); text-decoration: underline }
 h2 { font-size: clamp(44px,5.2vw,86px); line-height: 1.1; letter-spacing: -.06em }
@@ -243,6 +279,7 @@ footer .wrap { display: flex; justify-content: space-between; padding-block: 32p
   .portrait { left: 59%; top: max(77px,10%); height: 58%; bottom: auto }
   .hero-inner { align-items: end }
   .intro { width: min(100%, 580px); margin: 0 auto; position: absolute; bottom: 12%; left: 0; right: 0 }
+  [data-theme="light"] .hello { text-shadow: 0 0 4px var(--bg), 0 0 12px var(--bg) }
   .hello { font-size: clamp(15px, 4.3vw, 20px) }
   h1 { margin: 13px 0 17px }
   .roles { font-size: min(3.32vw, 21px); gap: .45em; justify-content: space-between }
