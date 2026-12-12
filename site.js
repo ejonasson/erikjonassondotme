@@ -32,7 +32,7 @@ systemTheme.addEventListener('change', () => {
 const startsDark = document.documentElement.dataset.theme === 'dark'
 const alternateArt = startsDark
   ? ['solar-skyline.webp', 'erik-day.webp', 'contact-day.webp']
-  : ['skyline.webp', 'rescue-vtol.webp', 'erik.webp', 'contact-night.webp']
+  : ['skyline.webp', 'night-aircraft.webp', 'erik.webp', 'contact-night.webp']
 
 const preloadedImages = alternateArt.map(file => {
   const image = new Image()
