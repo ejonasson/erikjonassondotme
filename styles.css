@@ -78,7 +78,7 @@ a, button { -webkit-tap-highlight-color: transparent; transition: color .2s, bac
 [data-theme="light"] .site-header { background: linear-gradient(#fffbed70, transparent) }
 .site-header.scrolled { background-color: var(--bg); box-shadow: 0 1px var(--rule) }
 .header-inner { display: flex; justify-content: space-between; align-items: center; height: var(--header); font: 500 14px var(--ui-font) }
-.brand img { display: block; width: 60px; height: auto }
+.brand svg { display: block; width: 60px; height: auto; fill: var(--accent) }
 .resume, .btn, .text-link, .contact-links { display: flex; align-items: center }
 footer a:hover, .copy:hover { color: var(--accent) }
 .themes:not([hidden]) {
@@ -281,7 +281,7 @@ footer a { margin-left: auto }
 }
 @media (max-width: 800px) {
   :root { --header: 72px }
-  .brand img { width: 48px }
+  .brand svg { width: 48px }
   .resume { padding: 8px 13px; gap: 9px }
   .themes { margin-right: 12px }
   .themes input { width: 34px; height: 28px }
