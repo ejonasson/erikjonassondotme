@@ -17,6 +17,26 @@ systemTheme.addEventListener('change', () => {
   syncThemeControl()
 })
 
+// CSS loads the visible theme. Warm the other one without competing with the hero.
+const startsDark = document.documentElement.dataset.theme === 'dark'
+const alternateArt = startsDark
+  ? ['solar-skyline.webp', 'erik-day.webp', 'contact-day.webp']
+  : ['skyline.webp', 'erik.webp', 'contact-night.webp']
+
+const preloadedImages = alternateArt.map(file => {
+  const image = new Image()
+  image.fetchPriority = 'low'
+  image.src = 'assets/' + file
+  return image
+})
+// The dark wordmark is already an <img>, even when hidden.
+if (!startsDark) preloadedImages.push(document.querySelector('h1 img'))
+const warmup = preloadedImages.map(image => image.decode())
+if (startsDark) {
+  warmup.push(document.fonts.load('700 1em Philosopher'), document.fonts.load('500 1em "Space Grotesk"'))
+}
+Promise.allSettled(warmup)
+
 const header = document.querySelector('.site-header')
 const hero = document.querySelector('#home')
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')

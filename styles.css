@@ -30,6 +30,7 @@
   --button: #090b20;
   --landscape: url(assets/skyline.webp);
   --portrait: url(assets/erik.webp);
+  --contact-art: url(assets/contact-night.webp);
   --mono: "JetBrains Mono", monospace;
   --ui-font: var(--mono);
   --header: clamp(76px, 10svh, 104px);
@@ -50,6 +51,7 @@
   --button: #fffdf3;
   --landscape: url(assets/solar-skyline.webp);
   --portrait: url(assets/erik-day.webp);
+  --contact-art: url(assets/contact-day.webp);
 }
 * { box-sizing: border-box }
 [hidden], .icons { display: none }
@@ -236,10 +238,16 @@ h2 { font-size: clamp(44px,5.2vw,86px); line-height: 1.1; letter-spacing: -.06em
 h2 span { color: var(--accent) }
 #contact {
   padding: clamp(64px,7vw,120px) 0;
-  background: linear-gradient(90deg, var(--bg) 5%, #060717ed 40%, #0607174a), var(--landscape) center 73% / cover;
+  --link-edge: max(52%, 580px);
+  --shade: linear-gradient(90deg, var(--bg) 5%, #060717ec calc(var(--link-edge) - 13%), #060717a8 var(--link-edge), transparent max(78%, var(--link-edge) + 15%));
+  background: var(--shade), var(--contact-art) 82% 48% / cover;
 }
 [data-theme="light"] #contact {
-  background: linear-gradient(90deg, var(--bg) 8%, #fffbedf5 max(42%, 490px), #fffbed17 90%), var(--landscape) center 72% / cover;
+  --shade: linear-gradient(90deg, var(--bg) 5%, #fffbedf5 calc(var(--link-edge) - 13%), #fffbedbc var(--link-edge), transparent max(78%, var(--link-edge) + 15%));
+}
+@media (max-width: 800px) {
+  #contact { --shade: linear-gradient(90deg, var(--bg), #060717d9 max(35%, 170px), #06071724 95%) }
+  [data-theme="light"] #contact { --shade: linear-gradient(90deg, var(--bg), #fffbeded max(35%, 170px), #fffbed24 95%) }
 }
 .contact-links { margin-top: 24px; flex-wrap: wrap }
 .contact-links a { font-size: clamp(15px,1.35vw,21px); padding-block: 10px }
@@ -291,8 +299,6 @@ footer a { margin-left: auto }
   .roles { font-size: min(3.32vw, 21px); gap: .45em; justify-content: space-between }
   .actions { margin-top: 26px; gap: 12px }
   .btn { min-height: 48px; padding: 0 12px; flex: 1; white-space: nowrap; font-size: clamp(12px,3.5vw,16px) }
-  #contact { background-image: linear-gradient(90deg, var(--bg), #060717aa), var(--landscape) }
-  [data-theme="light"] #contact { background-image: linear-gradient(90deg, var(--bg), #fffbedab), var(--landscape) }
   [data-theme="light"] .shade { background: linear-gradient(transparent 36%, var(--bg) 66%) }
   [data-theme="light"] .scene::after { background: linear-gradient(transparent 41%, #fffbedc9 54%, var(--bg) 64%) }
 }
