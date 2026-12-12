@@ -1,18 +1,18 @@
 @font-face {
   font-family: "JetBrains Mono";
-  src: url(assets/jetbrains-mono.woff2) format("woff2");
+  src: url(/assets/jetbrains-mono.woff2) format("woff2");
   font-weight: 100 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Space Grotesk";
-  src: url(assets/space-grotesk.woff2) format("woff2");
+  src: url(/assets/space-grotesk.woff2) format("woff2");
   font-weight: 300 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Philosopher";
-  src: url(assets/philosopher.woff2) format("woff2");
+  src: url(/assets/philosopher.woff2) format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -28,9 +28,9 @@
   --hover: #b2ffff;
   --edge: #a2abca;
   --button: #090b20;
-  --landscape: url(assets/night-aircraft.webp), url(assets/skyline.webp);
-  --portrait: url(assets/erik.webp);
-  --contact-art: url(assets/contact-night.webp);
+  --landscape: url(/assets/night-aircraft.webp), url(/assets/skyline.webp);
+  --portrait: url(/assets/erik.webp);
+  --contact-art: url(/assets/contact-night.webp);
   --mono: "JetBrains Mono", monospace;
   --ui-font: var(--mono);
   --header: clamp(76px, 10svh, 104px);
@@ -49,9 +49,9 @@
   --hover: #004733;
   --edge: #234e48;
   --button: #fffdf3;
-  --landscape: url(assets/solar-skyline.webp);
-  --portrait: url(assets/erik-day.webp);
-  --contact-art: url(assets/contact-day.webp);
+  --landscape: url(/assets/solar-skyline.webp);
+  --portrait: url(/assets/erik-day.webp);
+  --contact-art: url(/assets/contact-day.webp);
 }
 * { box-sizing: border-box }
 [hidden] { display: none }
@@ -151,30 +151,30 @@ footer a:hover { color: var(--accent) }
 .hello > span:first-child { color: var(--accent); font-weight: 800; margin-right: .62em }
 .cursor { margin-left: .24em; width: .58em; height: 1.06em; background: var(--accent); animation: blink 1.2s steps(1) infinite }
 @keyframes blink { 0%, 68% { opacity: 1 } 69%, 100% { opacity: 0 } }
-h1 { margin: clamp(18px,1.5vw,28px) 0 clamp(24px,2vw,38px); position: relative }
-h1 img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 22px #37eae820) }
-h1::after, h1::before {
+:where(.hero) h1 { margin: clamp(18px,1.5vw,28px) 0 clamp(24px,2vw,38px); position: relative }
+:where(.hero) h1 img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 22px #37eae820) }
+:where(.hero) h1::after, :where(.hero) h1::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url(assets/wordmark.svg) center / contain no-repeat;
+  background: url(/assets/wordmark.svg) center / contain no-repeat;
   pointer-events: none;
 }
-h1::before {
+:where(.hero) h1::before {
   clip-path: polygon(0 26%, 100% 26%, 100% 27.4%, 0 27.4%, 0 79%, 100% 79%, 100% 81%, 0 81%);
   transform: translateX(-1.25%);
   filter: brightness(.8) sepia(1) saturate(25) hue-rotate(275deg);
 }
-h1::after {
+:where(.hero) h1::after {
   clip-path: polygon(0 14%, 100% 14%, 100% 15%, 0 15%, 0 66%, 100% 66%, 100% 67.6%, 0 67.6%);
   transform: translateX(1.2%);
 }
 .day-name,
-[data-theme="light"] h1 img,
-[data-theme="light"] h1::before,
-[data-theme="light"] h1::after { display: none }
+[data-theme="light"] :where(.hero) h1 img,
+[data-theme="light"] :where(.hero) h1::before,
+[data-theme="light"] :where(.hero) h1::after { display: none }
 /* Reserve the same space as the dark wordmark. */
-[data-theme="light"] h1 {
+[data-theme="light"] :where(.hero) h1 {
   container-type: inline-size;
   aspect-ratio: 676 / 204;
 }
@@ -193,7 +193,7 @@ h1::after {
   font-weight: 600;
   text-shadow: 0 0 6px var(--bg);
 }
-[data-theme="light"] h2 {
+[data-theme="light"] :where(#contact) h2 {
   font-family: var(--display-font);
   font-weight: 700;
   letter-spacing: normal;
@@ -224,8 +224,8 @@ h1::after {
 .text-link, footer { font: 500 14px/1.6 var(--ui-font) }
 .text-link { gap: 10px; width: fit-content }
 .text-link:hover { color: var(--hover); text-decoration: underline }
-h2 { font-size: clamp(44px,5.2vw,86px); line-height: 1.1; letter-spacing: -.06em }
-h2 span { color: var(--accent) }
+:where(#contact) h2 { font-size: clamp(44px,5.2vw,86px); line-height: 1.1; letter-spacing: -.06em }
+:where(#contact) h2 span { color: var(--accent) }
 #contact {
   padding: clamp(64px,7vw,120px) 0;
   --link-edge: max(52%, 580px);
@@ -278,7 +278,7 @@ footer a { margin-left: auto }
   .intro { width: min(100%, 580px); margin: 0 auto; position: absolute; bottom: 12%; left: 0; right: 0 }
   [data-theme="light"] .hello { text-shadow: 0 0 4px var(--bg), 0 0 12px var(--bg) }
   .hello { font-size: clamp(15px, 4.3vw, 20px) }
-  h1 { margin: 13px 0 17px }
+  :where(.hero) h1 { margin: 13px 0 17px }
   .roles { font-size: min(3.32vw, 21px); gap: .45em; justify-content: space-between }
   .actions { margin-top: 26px; gap: 12px }
   .btn { min-height: 48px; padding: 0 12px; flex: 1; white-space: nowrap; font-size: clamp(12px,3.5vw,16px) }
@@ -302,7 +302,7 @@ footer a { margin-left: auto }
   .hero-inner { align-items: center }
   .hello { font-size: 14px }
   .roles { font-size: min(1.6vw, 13px) }
-  h1 { margin: 10px 0 14px }
+  :where(.hero) h1 { margin: 10px 0 14px }
   .actions { margin-top: 18px }
   .btn { font-size: 12px; padding: 0 13px; min-height: 40px }
 }
