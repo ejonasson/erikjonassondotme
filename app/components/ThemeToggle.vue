@@ -2,43 +2,81 @@
 type Theme = 'light' | 'dark'
 const STORAGE_KEY = 'portfolio-theme'
 
-// The inline script in <head> has already set data-theme. Until we mount and read it,
-// the control stays hidden, exactly as it does without JavaScript.
+// The inline script sets the initial theme before paint. After mount the same
+// selection drives the page, the controls, and the browser chrome.
 const theme = ref<Theme>()
 let saved: Theme | undefined
 let system: MediaQueryList
 let motion: MediaQueryList
 
-useHead({
-  meta: [{ name: 'theme-color', content: () => (theme.value === 'light' ? '#fffbed' : '#06071a') }],
-})
+useHead(() => ({
+  meta: [{ name: 'theme-color', content: theme.value === 'light' ? '#fffbed' : '#06071a' }],
+  link: [{ key: 'favicon', rel: 'icon', type: 'image/svg+xml', href: theme.value === 'light' ? '/assets/ej-light.svg' : '/assets/ej.svg' }],
+}))
 
-function show(next: Theme) {
-  const update = () => {
-    document.documentElement.dataset.theme = next
-    theme.value = next
-    return nextTick()
-  }
-  if (motion.matches && document.startViewTransition) document.startViewTransition(update)
-  else update()
+function applyTheme() {
+  theme.value = saved ?? (system.matches ? 'light' : 'dark')
+  document.documentElement.dataset.theme = theme.value
+  return nextTick()
 }
+
+function switchTheme() {
+  if (motion.matches && document.startViewTransition) {
+    const transition = document.startViewTransition(applyTheme)
+    // Rapid taps can cancel a fade before its first frame.
+    transition.ready.catch(error => {
+      if (error.name !== 'AbortError') throw error
+    })
+  } else {
+    applyTheme()
+  }
+}
+
 function choose(next: Theme) {
   saved = next
-  show(next)
   try { localStorage.setItem(STORAGE_KEY, next) } catch {}
+  switchTheme()
 }
+
 function followSystem() {
-  if (!saved) show(system.matches ? 'light' : 'dark')
+  if (!saved) switchTheme()
+}
+
+function readPreference() {
+  try {
+    const value = localStorage.getItem(STORAGE_KEY)
+    saved = value === 'light' || value === 'dark' ? value : undefined
+  } catch {}
+}
+
+function onStorage(event: StorageEvent) {
+  if (event.key !== STORAGE_KEY && event.key !== null) return
+  readPreference()
+  switchTheme()
+}
+
+function restoreTheme() {
+  readPreference()
+  applyTheme()
+  // History navigation can restore radio inputs without changing Vue state.
+  for (const input of document.querySelectorAll<HTMLInputElement>('.themes input')) {
+    input.checked = input.value === theme.value
+  }
 }
 
 onMounted(() => {
   system = matchMedia('(prefers-color-scheme: light)')
   motion = matchMedia('(prefers-reduced-motion: no-preference)')
-  try { saved = (localStorage.getItem(STORAGE_KEY) as Theme) || undefined } catch {}
-  theme.value = document.documentElement.dataset.theme as Theme
+  restoreTheme()
   system.addEventListener('change', followSystem)
+  window.addEventListener('pageshow', restoreTheme)
+  window.addEventListener('storage', onStorage)
 })
-onBeforeUnmount(() => system?.removeEventListener('change', followSystem))
+onBeforeUnmount(() => {
+  system?.removeEventListener('change', followSystem)
+  window.removeEventListener('pageshow', restoreTheme)
+  window.removeEventListener('storage', onStorage)
+})
 </script>
 
 <template>

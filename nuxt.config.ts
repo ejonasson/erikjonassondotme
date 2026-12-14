@@ -10,7 +10,6 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       link: [
-        { rel: 'icon', href: '/assets/ej.svg', type: 'image/svg+xml' },
         { rel: 'alternate', type: 'application/rss+xml', title: 'Erik Jonasson — Blog', href: '/blog/rss.xml' },
       ],
       meta: [
@@ -27,10 +26,12 @@ export default defineNuxtConfig({
           innerHTML: `(function () {
   var saved
   try { saved = localStorage.getItem('portfolio-theme') } catch (e) {}
-  var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+  var theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
   document.documentElement.dataset.theme = theme
   var meta = document.querySelector('meta[name="theme-color"]')
   if (meta) meta.content = theme === 'light' ? '#fffbed' : '#06071a'
+  var icon = document.querySelector('link[rel="icon"]')
+  if (icon) icon.href = theme === 'light' ? '/assets/ej-light.svg' : '/assets/ej.svg'
 })()`,
         },
       ],
